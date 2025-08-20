@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title|default:"Noma'lum kitob" }} — Kitob Do'koni{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card shadow-sm">
+
+      {% if book.cover %}
+        <img src="{{ book.cover.url }}" class="card-img-top" alt="{{ book.title|default:'Kitob rasmi' }}">
+      {% endif %}
+
+      <div class="card-body">
+        <h3 class="card-title">{{ book.title|default:"Noma'lum kitob" }}</h3>
+
+        <p class="text-muted mb-2">
+          Muallif: {{ book.author|default:"Noma'lum muallif" }}
+          {% if book.genre %}
+            | Janr: <span class="badge bg-light text-dark">{{ book.genre.name }}</span>
+          {% endif %}
+        </p>
+
+        {% if book.description %}
+          <p>{{ book.description }}</p>
+        {% else %}
+          <p class="text-muted">Tavsif mavjud emas.</p>
+        {% endif %}
+
+        <a href="{% url 'store_index' %}" class="btn btn-outline-secondary">Ortga</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
